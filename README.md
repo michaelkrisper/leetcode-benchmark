@@ -148,3 +148,7 @@ list problems 138, 141, 142 and 160 there; the harness breaks up cycles after ev
   while the solution is timed. This costs about 25 MB of peak RSS.
 - C has no hash table in its standard library, so the C solutions bring their own, made to measure. The other
   languages use the built-in one; `std::unordered_map` in C++ is considerably slower.
+
+## License
+
+[MIT](LICENSE)
