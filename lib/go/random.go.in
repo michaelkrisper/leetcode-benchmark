@@ -1,0 +1,83 @@
+// Appended to lc.go only if the signature uses RandomList (solutions may define their own Node).
+
+type Node struct {
+	Val    int
+	Next   *Node
+	Random *Node
+}
+
+func lcRandom(p *lcReader) *Node {
+	nodes, links := []*Node{}, []int{}
+	for more := p.open(); more; more = p.more() {
+		p.open()
+		nodes = append(nodes, &Node{Val: lcInt(p)})
+		p.more()
+		if p.null() {
+			links = append(links, -1)
+		} else {
+			links = append(links, lcInt(p))
+		}
+		p.more()
+	}
+	if len(nodes) == 0 {
+		return nil
+	}
+	for i, node := range nodes {
+		if i+1 < len(nodes) {
+			node.Next = nodes[i+1]
+		}
+		if links[i] >= 0 {
+			node.Random = nodes[links[i]]
+		}
+	}
+	return nodes[0]
+}
+
+// distinct nodes along Next with their index, stops at a cycle
+func lcWalkRandom(p *Node) ([]*Node, map[*Node]int) {
+	nodes, index := []*Node{}, map[*Node]int{}
+	for p != nil {
+		if _, ok := index[p]; ok {
+			break
+		}
+		index[p] = len(nodes)
+		nodes = append(nodes, p)
+		p = p.Next
+	}
+	return nodes, index
+}
+
+func lcRandomJSON(nodes []*Node, index map[*Node]int) string {
+	out := make([]string, len(nodes))
+	for i, x := range nodes {
+		r := "null"
+		if x.Random != nil {
+			r = "-1"
+			if k, ok := index[x.Random]; ok {
+				r = strconv.Itoa(k)
+			}
+		}
+		out[i] = "[" + strconv.Itoa(x.Val) + "," + r + "]"
+	}
+	return lcArray(out)
+}
+
+// encoded copy, or a message if it shares nodes with the original or the original was changed
+func lcCopy(dup, orig *Node) string {
+	old, oldIndex := lcWalkRandom(orig)
+	nodes, index := lcWalkRandom(dup)
+	for _, x := range nodes {
+		_, shared := oldIndex[x]
+		if !shared && x.Random != nil {
+			_, shared = oldIndex[x.Random]
+		}
+		if shared {
+			return "\"not a deep copy\""
+		}
+	}
+	out := lcRandomJSON(nodes, index)
+	if out != lcRandomJSON(old, oldIndex) {
+		return "\"copy and original differ after the call\""
+	}
+	return out
+}

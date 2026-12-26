@@ -1,0 +1,18 @@
+class MedianFinder {
+    private final PriorityQueue<Integer> small = new PriorityQueue<>(Comparator.reverseOrder()); // smaller half, at most one element more
+    private final PriorityQueue<Integer> large = new PriorityQueue<>(); // larger half
+
+    public MedianFinder() {
+    }
+
+    public void addNum(int num) {
+        small.add(num);
+        large.add(small.poll());
+        if (large.size() > small.size()) small.add(large.poll());
+    }
+
+    public double findMedian() {
+        if (small.size() > large.size()) return small.peek();
+        return (small.peek() + large.peek()) / 2.0;
+    }
+}

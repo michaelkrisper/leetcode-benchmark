@@ -1,0 +1,63 @@
+// Only part of the build for RandomList: solutions of other problems may define their own Node.
+import java.util.*;
+
+class Node {
+    int val;
+    Node next;
+    Node random;
+
+    public Node(int val) {
+        this.val = val;
+        this.next = null;
+        this.random = null;
+    }
+}
+
+class LcRandom {
+    static Node load(String s) {
+        var nodes = new ArrayList<Node>();
+        var links = new ArrayList<Integer>();
+        var p = new Lc.In(s);
+        if (Lc.open(p)) {
+            do {
+                Lc.open(p);
+                nodes.add(new Node(Lc.readInt(p)));
+                Lc.more(p);
+                boolean none = Lc.peek(p) == 'n';
+                links.add(none ? -1 : Lc.readInt(p));
+                if (none) p.i += 4;
+                Lc.more(p);
+            } while (Lc.more(p));
+        }
+        for (int i = 0; i < nodes.size(); i++) {
+            if (i + 1 < nodes.size()) nodes.get(i).next = nodes.get(i + 1);
+            if (links.get(i) >= 0) nodes.get(i).random = nodes.get(links.get(i));
+        }
+        return nodes.isEmpty() ? null : nodes.getFirst();
+    }
+
+    // distinct nodes along next -> index, stops at a cycle
+    static Map<Node, Integer> walk(Node p, List<Node> nodes) {
+        var index = new IdentityHashMap<Node, Integer>();
+        for (; p != null && index.putIfAbsent(p, nodes.size()) == null; p = p.next) nodes.add(p);
+        return index;
+    }
+
+    static String dump(List<Node> nodes, Map<Node, Integer> index) {
+        var sb = new StringJoiner(",", "[", "]");
+        for (var x : nodes) sb.add("[" + x.val + "," + (x.random == null ? "null" : index.getOrDefault(x.random, -1)) + "]");
+        return sb.toString();
+    }
+
+    // encoded copy, or a message if it shares nodes with the original or the original was changed
+    static String dumpCopy(Object copy, Object orig) {
+        List<Node> oldNodes = new ArrayList<>(), newNodes = new ArrayList<>();
+        var oldIndex = walk((Node) orig, oldNodes);
+        var newIndex = walk((Node) copy, newNodes);
+        for (var x : newNodes) {
+            if (oldIndex.containsKey(x) || x.random != null && oldIndex.containsKey(x.random)) return "\"not a deep copy\"";
+        }
+        var res = dump(newNodes, newIndex);
+        return res.equals(dump(oldNodes, oldIndex)) ? res : "\"copy and original differ after the call\"";
+    }
+}
