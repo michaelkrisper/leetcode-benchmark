@@ -33,7 +33,7 @@ section.card > h2 { margin-bottom: 10px; }
 
 /* gain chart */
 .gains { display: grid; gap: 2px; }
-.gains.wide { --g-name: 250px; }
+.gains.wide { --g-name: 290px; }
 .g-row { display: grid; grid-template-columns: minmax(80px, max-content) 1fr 64px; grid-template-columns: var(--g-name, 150px) 1fr 64px; gap: 14px; align-items: center; font: inherit; font-size: .875rem; color: var(--ink); background: none; border: 0; border-radius: 8px; padding: 0 8px; text-align: left; }
 button.g-row { cursor: pointer; }
 button.g-row:hover { background: var(--surface-2); }
@@ -127,6 +127,7 @@ pre.code.cmp.wrap { padding: 12px 14px; white-space: pre-wrap; overflow-wrap: an
   .compare, .a-sides { grid-template-columns: minmax(0, 1fr); }
   .also { columns: 1; }
   .g-row { --g-name: 96px; }
+  .learn .kpi-value { font-size: 1.25rem; white-space: normal; }
 }
 @media (prefers-reduced-motion: reduce) { .a-cell rect, .a-cell circle, .a-bar { transition: none; } }
 @media print { .learn aside, .a-controls, .pager-row { display: none; } .learn { display: block; } }

@@ -7,6 +7,45 @@ options, and hand-tuned solutions.
 - **Dashboard:** https://michaelkrisper.github.io/leetcode-benchmark/
 - **Learning module** (which small changes bring the most speed, and why): https://michaelkrisper.github.io/leetcode-benchmark/learn.html
 
+## Results
+
+Solve time as factor to the fastest normal solution of each problem, geometric mean over the 71 problems that have a
+tuned version (Intel Core i5-4258U, one thread, 2026-12-26). Smaller is better, gain = normal divided by tuned. The
+separate runs differ by 0.4 to 4 %.
+
+| Language | Normal | Compiler options | Tuned | Gain |
+| --- | ---: | ---: | ---: | ---: |
+| C | 1.17 | 1.13 | 0.21 | 5.5x |
+| C++ | 1.48 | 1.47 | 0.23 | 6.5x |
+| Rust | 1.59 | 1.45 | 0.24 | 6.5x |
+| Go | 1.86 | 1.85 | 0.34 | 5.5x |
+| C# | 3.01 | 2.14 | 0.36 | 8.5x |
+| Java | 2.47 | 2.36 | 0.67 | 3.7x |
+| JavaScript | 3.39 | 3.38 | 0.82 | 4.1x |
+| TypeScript | 3.36 | 3.36 | 0.83 | 4.1x |
+| Python | 30.65 | 24.06 | 8.51 | 3.6x |
+
+All 101 problems, normal solutions. Every dot in the violins is one problem:
+
+![Normal solutions: ranking of the languages and distribution over the problems](docs/normal.png)
+
+The 71 tuned problems:
+
+![Tuned solutions: ranking of the languages and distribution over the problems](docs/tuned.png)
+
+The learning module shows which changes are worth it, with animations and the code before and after:
+
+![Learning module: effort and gain of every lever](docs/levers.png)
+
+![Learning module: a lesson with animation](docs/lesson.png)
+
+The other 30 problems have no tuned version: pure pointer walking (19, 21, 24, 25, 114, 138, 141, 142, 160, 206, 226,
+236), already in the microseconds (4, 33, 34, 35, 70, 74, 153, 240) or hardly any potential (31, 45, 48, 55, 73, 84, 155,
+198, 279, 283).
+
+One case to read with care: in 394 (Decode String) the normal JavaScript and TypeScript solutions look faster than the
+tuned ones, because V8 only links the pieces of the text and builds it after the measurement.
+
 ## Usage
 
 ```sh
@@ -37,6 +76,7 @@ The dashboard (`dashboard/index.html`, one file, works offline) shows an overvie
 - `results/`: measurements, with every single run and repetition.
 - `learn/`: the learning module. `variants/` has solutions with exactly one change, `lessons.js` the texts,
   `anim.js` the animations; `build.py` fills in code and numbers from the repository.
+- `docs/`: the pictures in this file.
 - `dashboard/`: the generated pages and their sources in `assets/`; GitHub Pages publishes the two HTML files.
 
 ## Signatures

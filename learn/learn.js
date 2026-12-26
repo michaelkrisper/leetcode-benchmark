@@ -47,12 +47,12 @@
     if (id === "flags") return DATA.flags.map((f) => ({ key: f.lang, lang: f.lang, label: DATA.langs[f.lang], ...f, changed: 0 }));
     const items = DATA.levers[id] || [];
     const names = new Map(items.map((i) => [i.nr, i.title]));
-    const label = (i) => id === "builtins" ? i.title : id === "special" ? `${DATA.langs[i.lang]}: ${{ hasher: "own hash function", codes: "character codes", array: "array as stack" }[i.change]} (#${i.nr})`
+    const label = (i) => id === "builtins" ? i.title : id === "special" ? `${DATA.langs[i.lang]}: ${{ hasher: "own hash function", codes: "character codes", array: "array as stack", slice: "Span instead of Substring" }[i.change]} (#${i.nr})`
       : id === "myths" ? `${DATA.langs[i.lang]}: ${{ stackalloc: "stackalloc", typed: "Int32Array", capacity: "reserve the size" }[i.change]} (#${i.nr})` : DATA.langs[i.lang];
     const rows = items.filter((i) => i.time).map((i) => ({ key: i.nr + i.lang + i.change, lang: i.lang, label: label(i), item: i, changed: i.changed, ...i.time, problems: names.size }));
     if (id === "myths") {
-      const c = (DATA.flags.find((f) => f.lang === "c") || { each: [] }).each.find((x) => x[1] === 11);
-      if (c) rows.push({ key: "c11", lang: "c", label: "C: clang -O3 instead of gcc -O2 (#11)", gain: c[0], lo: c[0], hi: c[0], flag: true });
+      const c = (DATA.flags.find((f) => f.lang === "c") || { each: [] }).each.find((x) => x[3] === 11);
+      if (c) rows.push({ key: "c11", lang: "c", label: "C: clang -O3 instead of gcc -O2 (#11)", gain: c[0], lo: c[1], hi: c[2], flag: true });
     }
     return rows;
   }

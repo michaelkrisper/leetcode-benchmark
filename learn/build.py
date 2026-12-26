@@ -40,7 +40,7 @@ LEVERS = {
     "ilp": [(64, SHOWN, "tuned")],
     "simd": [(136, ["go", "csharp", "c", "rust"], "tuned")],
     "builtins": [(n, ["python"], "tuned") for n in (46, 78, 234, 2, 23, 22, 41, 75)],
-    "special": [(1, ["rust"], "hasher"), (128, ["rust"], "hasher"), (1143, ["js"], "codes"), (739, ["csharp"], "array")],
+    "special": [(1, ["rust"], "hasher"), (128, ["rust"], "hasher"), (1143, ["js"], "codes"), (739, ["csharp"], "array"), (139, ["csharp"], "slice")],
     "myths": [(1143, ["csharp"], "stackalloc"), (322, ["csharp"], "stackalloc"), (322, ["js"], "typed"),
               (1143, ["js"], "typed"), (739, ["csharp", "go", "rust"], "capacity")],
 }
@@ -123,7 +123,7 @@ def flags():
             return math.exp(statistics.mean(math.log(ms(a) / ms(b)) for a, b, _ in pairs))
         runs = [geo(i) for i in range(5)]
         out.append({"lang": lang, "gain": geo(None), "lo": min(runs), "hi": max(runs), "problems": len(pairs),
-                    "each": sorted([round(a["solve_ms"] / b["solve_ms"], 3), n] for a, b, n in pairs)})
+                    "each": sorted([round(g[k], 3) for k in ("gain", "lo", "hi")] + [n] for a, b, n in pairs for g in [gain(a, b)])})
     return out
 
 

@@ -193,6 +193,7 @@ const LESSONS = [
       "<strong>Rust</strong>: <code>HashMap</code> uses SipHash so that attackers cannot provoke collisions. For your own integers a multiplication is enough. In real projects you take the crate <code>rustc-hash</code> or <code>ahash</code>, then it is a single line.",
       "<strong>JavaScript</strong>: <code>text[j]</code> creates or fetches a string for every character. <code>charCodeAt</code> gives a number, and converting the text once into a <code>Uint8Array</code> is even better.",
       "<strong>C#</strong>: <code>Stack&lt;T&gt;</code> checks a version counter and its size with every call. An array with your own counter does the same without calls.",
+      "<strong>C#</strong>, slices: <code>Substring</code> and <code>[a..b]</code> on an array or a string copy into new memory. On a <code>Span</code> the same slice is only a view, a pointer and a length: <code>text.AsSpan(a, n)</code>. Hash maps can be searched with it too (<code>GetAlternateLookup</code>), so no string is needed for a lookup. In Go and Rust a slice is always a view, a list or string slice in Python always a copy.",
       "<strong>Go</strong>: maps are the bottleneck most of the time. See the lesson about arrays instead of hash maps.",
     ],
     use: ["When the profiler shows a library function at the top."],
